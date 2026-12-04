@@ -254,18 +254,19 @@ public class AdlTextUtils {
 
         while (state.inputIdx < input.length()) {
             char ch = input.charAt(state.inputIdx);
-            if (ch == '<') {
+            switch (ch) {
+            case '<':
                 state.candidateStartIdx = state.sb.length();
                 state.sb.append(ch);
-            }
-            else if (ch == '>') {
+                break;
+            case '>':
                 state.sb.append(ch);
                 if (unescapePotentialEscapeSequence(state)) {
                     state.candidateStartIdx = -1;
                     state.modified = true;
                 }
-            }
-            else {
+                break;
+            default:
                 state.sb.append(ch);
             }
             state.inputIdx++;
